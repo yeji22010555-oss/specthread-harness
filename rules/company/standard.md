@@ -2,7 +2,7 @@
 
 > 상태: **초안** (2026-12-10). 문장은 co-std 0.5.0 constitution 1~3장 원문이다. co-std 원문도 "팀 확정 전 예시"였다.
 > 설계: [`../../docs/05-공통규격-3계층-설계.md`](../../docs/05-공통규격-3계층-설계.md)
-> co-std 도구 이름(radar, BRIEF.md, CHANGELOG.md, FEATURES.md, OWNERS, co-std.check, kickoff)은 원문 그대로 두었다. SpecThread로 흡수한 뒤 바뀔 이름은 해당 기능을 설계할 때 고친다.
+> ~~co-std 도구 이름(radar, BRIEF.md, CHANGELOG.md, FEATURES.md, OWNERS, co-std.check, kickoff)은 원문 그대로 두었다.~~ (2026-12-15 1~3차 설계 완료 후 정리) radar는 Core 명령으로 이름을 유지한다. BRIEF·CHANGELOG·FEATURES·OWNERS는 만들지 않고, `co-std.check`는 규격 검토 Gate로, kickoff는 PM의 `/sdd-standards`로 바뀌었다. 고친 규칙: CO-GIT-02·05·09, CO-SVC-05, CO-DOC-05·07·08. 서비스 구성(CO-SVC-02·03·06)과 CO-DOC-04는 A-1 때 팀과 정한다.
 
 ## 1. 소스코드 구조 (STR)
 
@@ -56,7 +56,7 @@
 - **CO-SVC-02**: 한 저장소에 여러 서비스를 둘 때는 `services/<서비스명>/` 아래에 두고, 서비스 간 공유 코드와 규약(에러 코드 목록, 공통 응답 모델)은 `shared/`에 둔다.
 - **CO-SVC-03**: 저장소를 서비스별로 나눌 때도 같은 폴더 구조와 같은 버전의 규격을 쓴다. 공유 규약은 한 곳(기준 저장소)에서 관리하고 나머지는 그것을 따른다.
 - **CO-SVC-04**: 서비스끼리 코드를 직접 import하지 않는다. 서비스 간 호출은 API(명세에 기록된 것)로만 한다.
-- **CO-SVC-05**: 에러 코드의 `<DOMAIN>` 접두어와 API 경로 접두어는 서비스마다 겹치지 않게 kickoff에서 정한다. 나중에 서비스를 합쳐도 충돌하지 않게 하기 위해서다.
+- **CO-SVC-05**: 에러 코드의 `<DOMAIN>` 접두어와 API 경로 접두어는 서비스마다 겹치지 않게 PM이 프로젝트 규격(`/sdd-standards`)에서 정한다. *(co-std 원문 "kickoff에서", 2026-12-15 kickoff 없음으로 바꿈)* 나중에 서비스를 합쳐도 충돌하지 않게 하기 위해서다.
 - **CO-SVC-06**: 기능 spec은 대상 서비스를 명시한다. 한 기능이 여러 서비스를 바꾸면 모두 적는다.
 
 ## 9. 산출물과 머지 (DOC)
@@ -65,10 +65,10 @@
 - **CO-DOC-02**: spec.md, plan.md, tasks.md는 각 단계가 끝날 때 커밋한다.
 - **CO-DOC-03**: tasks.md는 변경과 관련된 작업만 갱신할 수 있다 (SpecThread Lightweight 방식). *(co-std 원문 "tasks.md는 직접 수정하지 않고 plan을 고친 뒤 다시 만든다"를 2026-12-10 결정으로 바꿈)*
 - **CO-DOC-04**: plan.md를 다시 만들면 Revision Log에 변경 요약을 남긴다.
-- **CO-DOC-05**: 완료 정의(DoD): 테스트 통과, `co-std.check` 위반 0건, 커밋 안 된 변경 없음, 필요한 경우 API 명세 갱신.
+- **CO-DOC-05**: 완료 정의(DoD): 테스트 통과, 규격 검토 Gate(`standards-review`) 통과, *(co-std 원문 "`co-std.check` 위반 0건", 2026-12-15 바꿈)* 커밋 안 된 변경 없음, 필요한 경우 API 명세 갱신.
 - **CO-DOC-06**: 프로젝트 규격(예외 포함)의 개정은 PM이 한다. *(co-std 원문은 "PM(또는 kickoff에서 지정한 담당자)이 한다". 2026-12-15: 승인 해시는 쓰지 않기로 함)*
-- **CO-DOC-07**: 회사·프로젝트 규격 파일(설치된 양식·커맨드·스크립트, 에이전트 지시서 SKILL.md, Spec Kit 기본 양식, Git 훅, 회사·프로젝트 규격)은 앱 프로젝트에서 수정하지 않는다. SpecThread Core 명령을 실행할 때마다 원본과 비교하며, 바뀌어 있으면 멈추고 `specthread update`로 복구하라고 안내한다. *(co-std 원문 "각 단계 시작 전과 커밋 때 확인"을 2026-12-11 결정으로 SpecThread 방식으로 바꿈)* 바꿀 점은 규격 저장소에 제안하고, 새 버전 업그레이드로만 반영한다.
-- **CO-DOC-08**: `.specify/templates/overrides/`로 회사 양식을 덮어쓰지 않는다.
+- **CO-DOC-07**: SpecThread가 설치한 보호 파일(회사·프로젝트 규격, constitution.md, SpecThread 스킬·참조 파일·Core, `.githooks/`의 Git 훅)은 *(2026-12-15: Spec Kit 원본은 보호하지 않고 팀 양식은 폐기되어 목록에서 뺌)* 앱 프로젝트에서 수정하지 않는다. SpecThread Core 명령을 실행할 때마다 원본과 비교하며, 바뀌어 있으면 멈추고 `specthread update`로 복구하라고 안내한다. *(co-std 원문 "각 단계 시작 전과 커밋 때 확인"을 2026-12-11 결정으로 SpecThread 방식으로 바꿈)* 바꿀 점은 규격 저장소에 제안하고, 새 버전 업그레이드로만 반영한다.
+- ~~**CO-DOC-08**: `.specify/templates/overrides/`로 회사 양식을 덮어쓰지 않는다.~~ *(2026-12-15 삭제: 회사 양식이 없다. A-2 폐기, `docs/10`)*
 
 > CO-DOC-04: co-std 원문 뒷부분 "그리고 tasks.md를 다시 만든다"는 CO-DOC-03 결정과 맞지 않아 뺐다.
 

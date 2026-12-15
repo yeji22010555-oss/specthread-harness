@@ -14,6 +14,8 @@
 | 분석 중 (기존 앱) | 코드 규약과 기존 constitution 내용이 회사·프로젝트 규칙과 다른 점을 규칙 ID와 함께 Baseline `project.md`의 미확인 사항에 기록한다. 규격은 고치지 않는다 | 4절 |
 | 항상 | `/speckit-constitution`은 부르지 않는다. 모든 Core 명령에서 규격과 constitution.md를 검사하고, 바뀌었으면 멈추고 `specthread update`로 복구하라고 안내한다 | 3절 5·9번, `03` 21번 |
 
+> **읽을 때 주의 (2026-12-15 점검 추가)**: 1절부터는 3계층·sdd-init 작성 시절의 기록이다. `client.md`, 임시 고객사 규격, `provisional_client`, sdd-init의 `standards-policy` 호출은 현재 설계가 아니다. 현재 C-1은 0절, 규격 작성은 `07`(B-14)을 따른다.
+
 ## 1. 현재 SpecThread 동작
 
 - sdd-init 지시서는 "constitution을 읽는다"뿐이고 쓰는 단계가 없다 (`../spec-thread/src/sdd_core/skills/sdd-init.md`).

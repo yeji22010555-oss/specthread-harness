@@ -90,11 +90,12 @@
 
 ### 3.4 C-2 보호에 더할 것 (`08` 3번)
 
-- 보호 대상: `.githooks/commit-msg`, `.githooks/pre-commit` (배포본과 비교). `<이름>.local`은 팀 파일이라 보호하지 않는다.
+- 보호 대상: `.githooks/commit-msg`, `.githooks/pre-commit`, `.githooks/pre-merge-commit` (배포본과 비교. `pre-merge-commit`은 2026-12-15 `15`에서 추가). `<이름>.local`은 팀 파일이라 보호하지 않는다.
 - `core.hooksPath`가 `.githooks`가 아니면 보호 위반으로 보고 멈춘다. 훅이 꺼진 상태를 잡기 위해서다.
 
 ### 3.5 테스트 (Core)
 
 - commit-msg: 올바른 형식 / 틀린 type / 예외 3종 / 빈 메시지
 - pre-commit: 기능 브랜치 통과 / 기본 브랜치 차단 / 병합 마무리 통과 / 첫 커밋 통과 / 환경변수 통과 / 비밀값 차단 / 허용 주석 통과 / 삭제된 줄의 비밀값은 무시
-- install: 기존 훅 `.local` 보존, `core.hooksPath`·병합 설정, 원격 없을 때 main
+- pre-merge-commit (`15`에서 추가): B-9·radar 테스트는 `15` 3절과 `13` S12
+- install: 훅 3개 설치, 기존 훅 `.local` 보존, `core.hooksPath`·병합 설정, 원격 없을 때 main
